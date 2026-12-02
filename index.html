@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Tracker | Rastreador de Candidaturas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topo">
+    <div class="container">
+      <h1>Rastreador de Candidaturas</h1>
+      <p>Organize suas vagas de estágio, etapas e feedbacks em um só lugar.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Métricas rápidas -->
+    <section class="metricas" aria-label="Resumo das candidaturas">
+      <div class="metrica-card">
+        <span class="metrica-label">Total de Vagas</span>
+        <strong class="metrica-valor" id="metrica-total">0</strong>
+      </div>
+      <div class="metrica-card">
+        <span class="metrica-label">Entrevistas e Testes</span>
+        <strong class="metrica-valor" id="metrica-andamento">0</strong>
+      </div>
+      <div class="metrica-card">
+        <span class="metrica-label">Taxa de Avanço</span>
+        <strong class="metrica-valor" id="metrica-taxa">0%</strong>
+      </div>
+    </section>
+
+    <!-- Formulário de cadastro -->
+    <section class="card-formulario">
+      <h2>Nova Candidatura</h2>
+      <form id="form-vaga">
+        <div class="grid-form">
+          <div class="campo">
+            <label for="empresa">Empresa *</label>
+            <input type="text" id="empresa" placeholder="Ex: Nubank, Mercado Livre..." required />
+          </div>
+
+          <div class="campo">
+            <label for="cargo">Cargo *</label>
+            <input type="text" id="cargo" placeholder="Ex: Estágio Front-end" required />
+          </div>
+
+          <div class="campo">
+            <label for="stack">Tecnologias / Stack</label>
+            <input type="text" id="stack" placeholder="Ex: HTML, CSS, JS, React" />
+          </div>
+
+          <div class="campo">
+            <label for="status">Etapa Atual</label>
+            <select id="status">
+              <option value="aplicado">Aplicado</option>
+              <option value="entrevista">Entrevista</option>
+              <option value="teste">Teste Técnico</option>
+              <option value="finalizado">Proposta / Encerrado</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primario">+ Adicionar Vaga</button>
+      </form>
+    </section>
+
+    <!-- Busca, filtro e dados de exemplo -->
+    <section class="barra-ferramentas" aria-label="Filtros e ações">
+      <div class="campo-busca">
+        <label for="busca-vaga" class="sr-only">Buscar vaga</label>
+        <input type="search" id="busca-vaga" placeholder="Buscar por empresa, cargo ou stack..." />
+      </div>
+
+      <div class="acoes-filtro">
+        <select id="filtro-status" aria-label="Filtrar por etapa">
+          <option value="todas">Todas as etapas</option>
+          <option value="aplicado">Aplicado</option>
+          <option value="entrevista">Entrevista</option>
+          <option value="teste">Teste Técnico</option>
+          <option value="finalizado">Proposta / Encerrado</option>
+        </select>
+
+        <button type="button" id="btn-exemplo" class="btn-secundario">Carregar Exemplos</button>
+      </div>
+    </section>
+
+    <!-- Quadro Kanban -->
+    <section class="kanban">
+      <div class="coluna" data-status="aplicado">
+        <div class="coluna-header">
+          <h3>Aplicado</h3>
+          <span class="contador" id="count-aplicado">0</span>
+        </div>
+        <div class="lista-vagas" id="lista-aplicado"></div>
+      </div>
+
+      <div class="coluna" data-status="entrevista">
+        <div class="coluna-header">
+          <h3>Entrevista</h3>
+          <span class="contador" id="count-entrevista">0</span>
+        </div>
+        <div class="lista-vagas" id="lista-entrevista"></div>
+      </div>
+
+      <div class="coluna" data-status="teste">
+        <div class="coluna-header">
+          <h3>Teste Técnico</h3>
+          <span class="contador" id="count-teste">0</span>
+        </div>
+        <div class="lista-vagas" id="lista-teste"></div>
+      </div>
+
+      <div class="coluna" data-status="finalizado">
+        <div class="coluna-header">
+          <h3>Proposta / Encerrado</h3>
+          <span class="contador" id="count-finalizado">0</span>
+        </div>
+        <div class="lista-vagas" id="lista-finalizado"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
